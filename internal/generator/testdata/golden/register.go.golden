@@ -55,7 +55,7 @@ func RegisterEchoServiceTools(s *mcp.Server, client EchoServiceClient) {
 
 			// 2. Unmarshal JSON into the proto request message.
 			req := new(EchoRequest)
-			if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(inputJSON, req); err != nil {
+			if err := (protojson.UnmarshalOptions{}).Unmarshal(inputJSON, req); err != nil {
 				return nil, nil, fmt.Errorf("echo_service_echo: build proto request: %w", err)
 			}
 
@@ -91,7 +91,7 @@ func RegisterEchoServiceTools(s *mcp.Server, client EchoServiceClient) {
 
 			// 2. Unmarshal JSON into the proto request message.
 			req := new(ReverseRequest)
-			if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(inputJSON, req); err != nil {
+			if err := (protojson.UnmarshalOptions{}).Unmarshal(inputJSON, req); err != nil {
 				return nil, nil, fmt.Errorf("echo_service_reverse: build proto request: %w", err)
 			}
 

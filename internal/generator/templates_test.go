@@ -4,6 +4,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/andreas-04/protoc-gen-mcp/internal/tmpl"
@@ -92,6 +93,34 @@ func TestRegisterTemplate_Golden(t *testing.T) {
 		t.Fatalf("Execute register.go.tmpl: %v", err)
 	}
 	assertGolden(t, "register.go.golden", got)
+}
+
+// TestRegisterTemplate_StrictUnmarshal pins issue #1: generated handlers
+// must not use DiscardUnknown, which silently drops unknown enum values
+// (and unknown fields) instead of surfacing an error.
+func TestRegisterTemplate_StrictUnmarshal(t *testing.T) {
+	got, err := tmpl.Execute("register.go.tmpl", FileData{
+		SourceFile:  "sample/v1/sample.proto",
+		PackageName: "samplev1",
+		Services: []ServiceData{{
+			GoName: "EchoService",
+			Methods: []MethodData{{
+				GoName:          "Echo",
+				ToolName:        "echo_service_echo",
+				InputGoType:     "EchoRequest",
+				InputStructName: "EchoInput",
+			}},
+		}},
+	})
+	if err != nil {
+		t.Fatalf("Execute register.go.tmpl: %v", err)
+	}
+	if strings.Contains(string(got), "DiscardUnknown") {
+		t.Fatalf("generated handler must not discard unknown fields/enum values:\n%s", got)
+	}
+	if !strings.Contains(string(got), "protojson.UnmarshalOptions{}") {
+		t.Fatalf("generated handler must unmarshal strictly:\n%s", got)
+	}
 }
 
 // TestAggregatorTemplate_Golden renders aggregator.go.tmpl against a

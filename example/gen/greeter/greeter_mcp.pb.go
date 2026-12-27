@@ -52,7 +52,7 @@ func RegisterGreeterServiceTools(s *mcp.Server, client GreeterServiceClient) {
 
 			// 2. Unmarshal JSON into the proto request message.
 			req := new(SayHelloRequest)
-			if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(inputJSON, req); err != nil {
+			if err := (protojson.UnmarshalOptions{}).Unmarshal(inputJSON, req); err != nil {
 				return nil, nil, fmt.Errorf("greeter_service_say_hello: build proto request: %w", err)
 			}
 
@@ -88,7 +88,7 @@ func RegisterGreeterServiceTools(s *mcp.Server, client GreeterServiceClient) {
 
 			// 2. Unmarshal JSON into the proto request message.
 			req := new(SayGoodbyeRequest)
-			if err := (protojson.UnmarshalOptions{DiscardUnknown: true}).Unmarshal(inputJSON, req); err != nil {
+			if err := (protojson.UnmarshalOptions{}).Unmarshal(inputJSON, req); err != nil {
 				return nil, nil, fmt.Errorf("greeter_service_say_goodbye: build proto request: %w", err)
 			}
 
